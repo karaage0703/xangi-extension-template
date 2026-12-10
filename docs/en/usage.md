@@ -23,6 +23,8 @@ npm run build
 
 Use `--features ui,device,ai` for every example or `--features none` for a headless base. `configure` validates choices before writing `extension.config.json`, `xangi-extension.json`, and the operation skill `skills/extension-operations/SKILL.md`. See [setup](../../XANGI_SETUP.en.md#install-the-operation-skill) for workspace installation and updates. Do not run it on the reference original. Replace example operations with domain operations and add tests for them. Feature modules are separate under `src/features/` and loaded only when enabled; unused examples can be removed after adapting the project and checks.
 
+The optional `icon` field in `extension.config.json` is copied to `xangi-extension.json` by `configure`. Bundle a 24×24 SVG in the same format as the sample, with one `path` and a size of at most 4 KiB. Use a path relative to the manifest.
+
 ## Runtime and persistent data
 
 The configure command prints an environment prefix derived from the extension ID. Below, `<PREFIX>_DATA_DIR`, `<PREFIX>_DEVICE_TOKEN`, `<PREFIX>_AI_HOST_URL`, `<PREFIX>_AGENT_ID`, and `<PREFIX>_HOST_TOKEN` use that printed prefix. The default ID produces `XANGI_EXAMPLE_DASH_EXTENSION`; dots use `_DOT_` and hyphens use `_DASH_`, so different IDs remain distinct. Generic `EXTENSION_*` names are internal aliases, not inherited settings.

@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "id": "example-extension",
   "displayName": "Example extension",
+  "icon": "assets/icon.svg",
   "version": "0.1.3",
   "entrypoint": "scripts/xangi-extension",
   "runtime": {

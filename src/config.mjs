@@ -20,6 +20,15 @@ export function validateConfig(value) {
       'Invalid extension config: use a 1-57 character lowercase id, name, version, and boolean ui/device/ai features.'
     );
   }
+  if (
+    value.icon !== undefined &&
+    (typeof value.icon !== 'string' ||
+      value.icon.length > 240 ||
+      !value.icon.endsWith('.svg') ||
+      !/^(?:[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.svg$/.test(value.icon))
+  ) {
+    throw new Error('Invalid extension icon: use an SVG path relative to the manifest.');
+  }
   return value;
 }
 
@@ -54,6 +63,7 @@ export function manifestFor(config) {
     schemaVersion: 2,
     id: config.id,
     displayName: config.displayName,
+    ...(config.icon ? { icon: config.icon } : {}),
     version: config.version,
     entrypoint: 'scripts/xangi-extension',
     runtime: { kind: 'managed-http' },

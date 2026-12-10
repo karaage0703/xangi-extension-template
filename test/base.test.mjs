@@ -137,6 +137,9 @@ test('selected config and manifest agree, with independently selectable features
       features.ai
     );
   }
+  assert.equal(manifestFor({ ...config, icon: 'images/custom.svg' }).icon, 'images/custom.svg');
+  assert.equal(manifestFor({ ...config, icon: undefined }).icon, undefined);
+  assert.throws(() => validateConfig({ ...config, icon: '../escape.svg' }), /Invalid extension icon/);
   assert.throws(() => validateConfig({ ...config, id: '../escape' }), /Invalid/);
   assert.throws(
     () => validateConfig({ ...config, features: { ...config.features, extra: true } }),

@@ -26,6 +26,8 @@ npm run build
 
 [セットアップ](XANGI_SETUP.md)に従って利用先xangiへ登録・起動します。既定では画面だけを有効にし、保存データはworkspace内のsourceとは別の場所へ置きます。AIやデバイスの設定と確認方法は[使い方](docs/usage.md)を参照してください。
 
+同梱の `assets/icon.svg` が対応する xangi の拡張一覧に表示されます。自分の画像へ置き換えるか、`npm run configure -- --icon assets/custom.svg` で別のSVGを指定できます。`--icon none` で指定を外せます。
+
 ## ドキュメント
 
 - [セットアップ・拡張登録](XANGI_SETUP.md)

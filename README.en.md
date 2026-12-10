@@ -26,6 +26,8 @@ npm run build
 
 Follow [setup](XANGI_SETUP.en.md) to register and start it in the target xangi. Only UI is enabled by default, with persistent data stored under the workspace outside the source directory. See [usage](docs/en/usage.md) for AI/device configuration and checks.
 
+The included `assets/icon.svg` appears in the extension list on supported xangi hosts. Replace it with your own artwork or select another SVG with `npm run configure -- --icon assets/custom.svg`. Use `--icon none` to clear the setting.
+
 ## Documentation
 
 - [Setup and extension registration](XANGI_SETUP.en.md)
