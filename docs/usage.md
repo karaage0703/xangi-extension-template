@@ -23,6 +23,8 @@ npm run build
 
 全部を使う場合は`--features ui,device,ai`、全部を省略する場合は`--features none`です。`configure`は選択肢を検証してから`extension.config.json`、`xangi-extension.json`、操作用の`skills/extension-operations/SKILL.md`を書きます。スキルのworkspaceへの導入・更新は[セットアップ](../XANGI_SETUP.md#操作用スキルの導入)を参照してください。テンプレート原本では実行せず、コピー先で操作してください。サンプルの操作を用途に合うAPIとテストへ置き換えます。各機能は`src/features/`へ分けてあり、有効な機能だけを読み込みます。適応後は使わない見本を削除できます。
 
+アイコンは `extension.config.json` の任意項目 `icon` に記録され、`configure` が `xangi-extension.json` へ反映します。サンプルと同じ形式の24×24 SVG（単一の `path`、4 KiB以下）を同梱し、manifestからの相対パスで指定します。
+
 ## 起動と永続データ
 
 configureはIDに対応する環境変数の接頭辞を表示します。以下の`<PREFIX>_DATA_DIR`、`<PREFIX>_DEVICE_TOKEN`、`<PREFIX>_AI_HOST_URL`、`<PREFIX>_AGENT_ID`、`<PREFIX>_HOST_TOKEN`は、その接頭辞へ置換します。既定IDでは`XANGI_EXAMPLE_DASH_EXTENSION`です。ドットは`_DOT_`、ハイフンは`_DASH_`にするため別IDを区別できます。`EXTENSION_*`は内部の別名で、継承する設定ではありません。

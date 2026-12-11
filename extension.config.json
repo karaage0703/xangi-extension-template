@@ -1,6 +1,7 @@
 {
   "id": "example-extension",
   "displayName": "Example extension",
+  "icon": "assets/icon.svg",
   "version": "0.1.3",
   "features": {
     "ui": true,

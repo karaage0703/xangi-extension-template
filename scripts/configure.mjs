@@ -9,15 +9,20 @@ const args = process.argv.slice(2),
 for (let i = 0; i < args.length; i += 2) {
   const key = args[i],
     value = args[i + 1];
-  if (!['--id', '--name', '--features'].includes(key) || value === undefined || options.has(key)) {
+  if (!['--id', '--name', '--features', '--icon'].includes(key) || value === undefined || options.has(key)) {
     throw new Error(
-      'Usage: node scripts/configure.mjs [--id ID] [--name NAME] [--features ui,device,ai|none]'
+      'Usage: node scripts/configure.mjs [--id ID] [--name NAME] [--features ui,device,ai|none] [--icon PATH|none]'
     );
   }
   options.set(key, value);
 }
 if (options.has('--id')) config.id = options.get('--id');
 if (options.has('--name')) config.displayName = options.get('--name');
+if (options.has('--icon')) {
+  const icon = options.get('--icon');
+  if (icon === 'none') delete config.icon;
+  else config.icon = icon;
+}
 if (options.has('--features')) {
   const features = options.get('--features') === 'none' ? [] : options.get('--features').split(',');
   if (
