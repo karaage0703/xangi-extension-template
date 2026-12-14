@@ -16,12 +16,12 @@ README.md、extension.config.json、xangi-extension.jsonを読みます。調べ
 
 ## 操作用スキルの導入
 
-`npm run configure -- ...`は設定・manifestとともに`skills/extension-operations/SKILL.md`を生成します。拡張ID・capability・有効機能に追従し、再実行時は同じファイルを上書きします。用途に合わせた操作は`templates/extension-operations.SKILL.md`と`scripts/skill.mjs`へ反映し、再生成してください。
+`npm run configure -- ...`は設定・manifestとともに`skills/extension-operations/SKILL.md`を生成します。拡張ID・capability・有効機能に追従し、再実行時は同じファイルを上書きします。生成を続ける場合は `scripts/skill.mjs` を編集します。製品専用の手順を直接管理する場合は、先に[生成処理を外す手順](skills/README.md)を確認してください。
 
-スキル名は`xs-xxx`形式（例: 拡張`xangi-counter`の操作スキルは`xs-counter`）を推奨します。拡張IDとは別の名前です。利用者指定や既存スキル名を優先し、導入済みスキルを自動で改名・移動・削除しません。`configure`の再実行は生成元の雛形を更新します。既存コピーへ反映する前にfrontmatterの`name`と導入先名を確認してください。
+スキル名は`xs-xxx`形式（例: 拡張`xangi-counter`の操作スキルは`xs-counter`）を推奨します。拡張IDとは別の名前です。利用者指定や既存スキル名を優先し、導入済みスキルを自動で改名・移動・削除しません。`configure`の再実行はリポジトリ内のスキルを更新します。既存コピーへ反映する前にfrontmatterの`name`と導入先名を確認してください。
 
 利用先workspaceのスキル探索規約を確認し、生成ファイルのfrontmatterの`name`を導入先ディレクトリ名にします。例えばIDが`xangi-counter`なら、生成元の`skills/extension-operations/`を`<workspace>/skills/xs-counter/`へコピーします。生成するスキル名は`xs-xxx`を既定とし、拡張IDの先頭の`xangi-`は重ねません。IDのドット・ハイフンの連続はスキル名では1つのハイフンになります。既存の同名スキルを確認し、別用途のものを上書きしないでください。別IDが同じスキル名に変換される場合は、雛形と導入先名を調整して区別します。
 
 導入後は利用先エージェントで再検出（必要なら新しい会話）し、`name`、ID、capability、機能をmanifestと照合します。スキル内の`"$XANGI_CLI"`は利用先から案内されたCLI絶対パスへ置換するか、その値をシェル変数へ設定します。helpを確認後、スキルの`/api/status`操作でIDと状態を確認します。登録だけではworkspaceへのスキル導入は完了しません。
 
-ID・機能・APIの更新後は再生成してコピー先にも反映します。ID変更時は旧スキルの用途と利用状況を確認してから置き換え、古いIDの操作を残さないでください。スキルが利用可能でも、更新や外部送信等の許可は利用者の依頼範囲に従います。
+ID・機能・APIの変更時はスキルを更新し、導入先との差分を確認します。ID変更時は旧スキルの用途と利用状況を確認してから置き換え、古いIDの操作を残さないでください。スキルが利用可能でも、更新や外部送信等の許可は利用者の依頼範囲に従います。

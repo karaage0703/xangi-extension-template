@@ -13,7 +13,7 @@ const skillPath = 'skills/extension-operations/SKILL.md';
 async function fixture(t) {
   const dir = await mkdtemp(join(tmpdir(), 'extension-skill-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  for (const path of ['src', 'scripts', 'templates', 'extension.config.json', 'xangi-extension.json']) {
+  for (const path of ['src', 'scripts', 'extension.config.json', 'xangi-extension.json']) {
     await cp(new URL(path, root), join(dir, path), { recursive: true });
   }
   return dir;
@@ -55,7 +55,9 @@ test('configure keeps operation commands aligned with renamed IDs and all featur
     await run(process.execPath, ['scripts/configure.mjs', '--id', id, '--name', 'A: "name"\nwith newline', '--features', features.join(',') || 'none'], { cwd: dir });
     const manifest = JSON.parse(await readFile(join(dir, 'xangi-extension.json'), 'utf8'));
     const skill = await readFile(join(dir, skillPath), 'utf8');
-    const [name, description] = skill.split('\n').slice(1, 3);
+    const [name, description, delimiter, warning] = skill.split('\n').slice(1, 5);
+    assert.equal(delimiter, '---');
+    assert.equal(warning, '<!-- npm run configure で上書きされます。編集方法は拡張リポジトリの skills/README.md を参照してください。 -->');
     assert.equal(name, `name: xs-${id.replaceAll('.', '-')}`);
     assert.match(JSON.parse(description.slice('description: '.length)), new RegExp(id.replaceAll('.', '\\.')));
     assert.ok(!skill.includes('{{'));

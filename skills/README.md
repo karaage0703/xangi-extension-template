@@ -10,7 +10,13 @@
 
 コピー先の拡張リポジトリのルートで`npm run configure -- ...`を実行すると、拡張ID・capability・有効機能に合わせてSKILL.mdを生成します。configureはこのREADMEを変更しません。
 
-生成済みSKILL.mdは再実行で上書きされます。用途に合わせた操作は[雛形](../templates/extension-operations.SKILL.md)と[生成処理](../scripts/skill.mjs)へ反映し、再生成してください。
+再設定を繰り返す場合は [生成処理](../scripts/skill.mjs) を編集して再生成します。`configure` はリポジトリ内のスキルを上書きします。
+
+## 製品専用のスキルを直接管理する場合
+
+1. `scripts/configure.mjs` からスキルの生成・書き込み・出力案内を外し、参照がなくなった `scripts/skill.mjs` を削除します。設定とmanifestの再生成も不要なら、呼び出し元を確認してconfigureコマンドも整理します。
+2. 初期設定で生成した `SKILL.md` を手編集し、カウンターの例を製品の操作に置き換えます。frontmatter 直後の上書きに関する注意コメントを削除します。導入済みのスキルは移動しません。
+3. 生成を前提にしたテストと導入手順を更新します。スキル名、拡張ID、capability、APIパスを実装と照合し、`npm test` と `npm run build` を実行します。
 
 ## 導入・更新
 

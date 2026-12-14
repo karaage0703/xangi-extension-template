@@ -2,11 +2,11 @@
 name: xs-example-extension
 description: "xangi拡張example-extensionの状態取得・カウンター更新を行う。この拡張を対象とする操作依頼で使う。"
 ---
+<!-- npm run configure で上書きされます。編集方法は拡張リポジトリの skills/README.md を参照してください。 -->
 
 # example-extensionを操作する
 
 利用者の依頼範囲で、導入済みの`example-extension`拡張の状態を確認・操作する。
-このファイルはconfigureで生成する。APIを変更した場合は、元リポジトリの`templates/extension-operations.SKILL.md`と`scripts/skill.mjs`へ反映し、再生成して導入先も更新する。
 
 ## xangi経由で操作する
 
