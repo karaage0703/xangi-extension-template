@@ -37,6 +37,7 @@ ${request} --path /api/ai --method POST --body-json '{"message":"カウンター
 name: ${name}
 description: ${description}
 ---
+<!-- npm run configure で上書きされます。編集方法は拡張リポジトリの skills/README.md を参照してください。 -->
 
 # ${config.id}を操作する
 
