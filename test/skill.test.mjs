@@ -13,7 +13,7 @@ const skillPath = 'skills/extension-operations/SKILL.md';
 async function fixture(t) {
   const dir = await mkdtemp(join(tmpdir(), 'extension-skill-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  for (const path of ['src', 'scripts', 'templates', 'extension.config.json', 'xangi-extension.json']) {
+  for (const path of ['src', 'scripts', 'extension.config.json', 'xangi-extension.json']) {
     await cp(new URL(path, root), join(dir, path), { recursive: true });
   }
   return dir;

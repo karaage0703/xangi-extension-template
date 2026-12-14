@@ -10,7 +10,13 @@ The skill description and body are generated in Japanese to match other extensio
 
 Run `npm run configure -- ...` from the root of your copied extension repository to generate SKILL.md with the selected extension ID, capability, and enabled features. Configure does not modify this README.
 
-Regeneration overwrites SKILL.md. Adapt domain operations in the [template](../templates/extension-operations.SKILL.md) and [generator](../scripts/skill.mjs), then regenerate.
+If you regularly reconfigure the extension, edit the [generator](../scripts/skill.mjs) and regenerate. Running `configure` overwrites the skill in the repository.
+
+## Maintaining a product-specific skill directly
+
+1. Keep the initial `SKILL.md` and replace the counter examples with product operations. Leave installed skills in place.
+2. Remove skill generation, file writes for the skill and the corresponding output message from `scripts/configure.mjs`. Remove `scripts/skill.mjs` once unused. If you also maintain the configuration and manifest directly, check callers before retiring the configure command.
+3. Update generation tests and setup instructions. Check the skill name, extension ID, capability and API paths against the implementation. Run `npm test` and `npm run build`.
 
 ## Installation and updates
 

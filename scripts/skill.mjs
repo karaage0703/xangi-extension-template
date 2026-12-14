@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises';
 import { manifestFor } from '../src/config.mjs';
 
 export async function skillFor(config) {
@@ -30,16 +29,44 @@ ${request} --path /api/ai --method POST --body-json '{"message":"カウンター
 
 結果の\`response\`に最終応答が入る。途中の出力を成功扱いせず、失敗はそのまま報告する。timeoutしたAI依頼を自動で再送しない。`);
   }
-  const values = {
-    SKILL_NAME: `xs-${config.id.replace(/[.-]+/g, '-').replace(/^xangi-/, '')}`,
-    DESCRIPTION: JSON.stringify(`xangi拡張${config.id}の状態取得・カウンター更新${config.features.ai ? '・利用者の依頼によるAI実行' : ''}を行う。この拡張を対象とする操作依頼で使う。`),
-    ID: config.id,
-    CAPABILITY: capability,
-    FEATURE_OPERATIONS: sections.join('\n'),
-  };
-  const template = await readFile(new URL('../templates/extension-operations.SKILL.md', import.meta.url), 'utf8');
-  return template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
-    if (!(key in values)) throw new Error(`Unknown skill template field: ${key}`);
-    return values[key];
-  });
+  const name = `xs-${config.id.replace(/[.-]+/g, '-').replace(/^xangi-/, '')}`;
+  const description = JSON.stringify(
+    `xangi拡張${config.id}の状態取得・カウンター更新${config.features.ai ? '・利用者の依頼によるAI実行' : ''}を行う。この拡張を対象とする操作依頼で使う。`
+  );
+  return `---
+name: ${name}
+description: ${description}
+---
+
+# ${config.id}を操作する
+
+利用者の依頼範囲で、導入済みの\`${config.id}\`拡張の状態を確認・操作する。
+
+## xangi経由で操作する
+
+利用先instanceから案内されたCLIの絶対パスを使う。以下の\`"$XANGI_CLI"\`はそのパスへ置換するか、同名のシェル変数へ設定する。操作前に現在のhelpを確認する。
+
+\`\`\`sh
+"$XANGI_CLI" tool help extension_request
+${request} --path /api/status
+\`\`\`
+
+データを変更する前に、返された\`id\`・\`features\`・カウンターを確認する。拡張が未登録・停止中、またはリクエストが失敗した場合はエラーを報告し、CLIのhelpからセットアップ・状態の確認方法を調べる。依頼なしに登録・再起動したり、別instanceを変更したりしない。
+管理用の認証は本体が扱う\`extension_request\`を使う。サービストークンを読み出したり、内部ポートへ直接接続したりしない。
+
+## カウンターを更新する
+
+依頼された場合、永続化されるカウンターを1回増やす。
+
+\`\`\`sh
+${request} --path /api/counter --method POST --body-json '{}'
+\`\`\`
+
+返されたカウンターを確認する。更新がtimeoutした場合は、再試行の前に状態を取得する。すでに更新が適用されている可能性がある。
+${sections.join('\n')}
+
+## 結果を報告する
+
+実行した操作と確認できた結果、エラー、実機・実AIで未確認の範囲を報告する。スキルが利用可能でも、公開・外部送信・設定変更・無関係な操作の許可にはならない。
+`;
 }
